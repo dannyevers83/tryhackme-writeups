@@ -3,6 +3,7 @@
 **Status:** Completed · December 2026
 **Certification:** [Pre Security (SEC0)](https://www.credly.com/badges/4d1b2b89-2f8d-425a-bd8d-ec806507b6dd/public_url)
 **Profile:** [tryhackme.com/p/dannyevers83](https://tryhackme.com/p/dannyevers83)
+**Read it on my site:** [dannyevers.xyz/writeups/pre-security](https://dannyevers.xyz/writeups/pre-security/)
 
 > To attack or defend any technology, you first need to understand what powers it.
 

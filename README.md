@@ -8,7 +8,7 @@ These write-ups summarise concepts and what I learned. They contain no room answ
 
 | Path | Status | Certification | Write-up |
 | --- | --- | --- | --- |
-| Pre Security | ✅ Completed · Dec 2026 | [SEC0](https://www.credly.com/badges/4d1b2b89-2f8d-425a-bd8d-ec806507b6dd/public_url) | [Read](pre-security/README.md) |
+| Pre Security | ✅ Completed · Dec 2026 | [SEC0](https://www.credly.com/badges/4d1b2b89-2f8d-425a-bd8d-ec806507b6dd/public_url) | [Read](pre-security/README.md) · [on my site](https://dannyevers.xyz/writeups/pre-security/) |
 | Cyber Security 101 | 🔄 In progress | SEC1 | — |
 | SOC Level 1 | ⏭️ Up next | SAL1 | — |
 
