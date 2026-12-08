@@ -12,7 +12,7 @@ This write-up summarises the concepts each module covers. It contains no room an
 
 ## Contents
 
-1. [Introduction to Cyber Security](#1-introduction-to-cyber-security)
+1. [Introduction](#1-introduction)
 2. [Computer Fundamentals](#2-computer-fundamentals)
 3. [Operating Systems Basics](#3-operating-systems-basics)
 4. [Software Basics](#4-software-basics)
@@ -24,7 +24,7 @@ This write-up summarises the concepts each module covers. It contains no room an
 
 ---
 
-## 1. Introduction to Cyber Security
+## 1. Introduction
 
 **Rooms:** Offensive Security Intro · Defensive Security Intro · Careers in Cyber
 
