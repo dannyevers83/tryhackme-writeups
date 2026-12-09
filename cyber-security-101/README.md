@@ -14,8 +14,9 @@ This is a living write-up. It covers the modules I have worked through so far an
 1. [Introduction to Cyber Security](#1-introduction-to-cyber-security)
 2. [Linux Fundamentals](#2-linux-fundamentals)
 3. [Windows and AD Fundamentals](#3-windows-and-ad-fundamentals)
-4. [Key takeaways so far](#key-takeaways-so-far)
-5. [What's next](#whats-next)
+4. [Command Line](#4-command-line)
+5. [Key takeaways so far](#key-takeaways-so-far)
+6. [What's next](#whats-next)
 
 ---
 
@@ -100,6 +101,54 @@ Active Directory (AD) lets an organisation manage all its users and computers fr
 | Authentication | **Kerberos** (the default, based on tickets) and the older **NTLM**. |
 | Trees, forests and trusts | Several domains linked together, and trusts let users in one domain access resources in another. |
 
+**How it fits together.** Users and computers are sorted into OUs, for example per department, and computers into *Workstations*, *Servers* and *Domain Controllers*. GPOs set the rules for each OU. Security groups decide who may access what. With **delegation**, a user gets control over one OU only. A helpdesk employee can then reset passwords for one department without becoming a domain admin. The default *Users* and *Computers* containers are not OUs, so GPOs cannot be linked to them.
+
+**Logging in with Kerberos**, simplified:
+
+1. The user logs in and receives a **Ticket Granting Ticket (TGT)** from the Key Distribution Centre (KDC) on the Domain Controller.
+2. To use a service, such as a file share, the user shows the TGT and receives a **service ticket** for that service.
+3. The user presents the service ticket to the service. The password itself is never sent over the network.
+
+NTLM uses a challenge-response instead. It is older and weaker, but still used for backwards compatibility.
+
+**Why it matters for a SOC analyst.** Attackers who get into a network almost always go after AD, because control over AD means control over every account and computer. On the Domain Controller, Windows logs events that point to this, for example:
+
+| Event ID | Meaning |
+| --- | --- |
+| 4624 / 4625 | Successful / failed logon |
+| 4720 | A user account was created |
+| 4728 | A member was added to a security group, such as *Domain Admins* |
+| 4740 | A user account was locked out |
+
+## 4. Command Line
+
+**Rooms so far:** Windows Command Line
+
+The graphical interface is not always available, for example on a remote server. The command line is faster, can be scripted and works over a remote connection.
+
+| Category | Commands |
+| --- | --- |
+| System | `ver` and `systeminfo` show the Windows version and system details. |
+| Network | `ipconfig /all` shows the network settings. `ping` tests whether a host responds, `tracert` shows the route to it and `nslookup` looks up DNS records. |
+| Connections | `netstat -abon` lists all connections and listening ports (`-a`), the program behind each one (`-b`, needs admin), its process ID (`-o`) and numeric addresses (`-n`). |
+| Files and folders | `cd`, `dir`, `tree`, `mkdir`, `rmdir`, `type`, `more`, `copy`, `move` and `del`. |
+| Processes | `tasklist` lists running processes, and `taskkill` stops one, for example by its process ID. |
+| Power | `shutdown /r` restarts, `/s` shuts down and `/a` cancels a scheduled shutdown. |
+| Help | Add `/?` to any command, for example `ipconfig /?`. |
+
+A quick way to create and read a text file: `echo Hello > hello.txt`, then `type hello.txt`.
+
+Many commands have a direct Linux counterpart:
+
+| Task | Linux | Windows |
+| --- | --- | --- |
+| Read a file | `cat` | `type` |
+| List a folder | `ls` | `dir` |
+| Network settings | `ip a` | `ipconfig` |
+| List processes | `ps` | `tasklist` |
+| Stop a process | `kill` | `taskkill` |
+| Get help | `man` | `/?` |
+
 ---
 
 ## Key takeaways so far
@@ -107,6 +156,7 @@ Active Directory (AD) lets an organisation manage all its users and computers fr
 - **Search is a skill.** Knowing where and how to look things up matters more than memorising everything.
 - **Logs are where the evidence is.** `/var/log` on Linux and Event Viewer on Windows are what a SOC analyst works with every day.
 - **Permissions are the core of security**, on both operating systems and in AD. Least privilege keeps the damage small when an account is compromised.
+- **Connections lead to processes.** `netstat -abon` links a suspicious network connection to the program and process ID behind it, and `taskkill` can stop it.
 - **AD is a prime target.** Whoever controls the Domain Controller or the *Domain Admins* group controls the whole network, which is why changes to them must be monitored.
 
 ## What's next
