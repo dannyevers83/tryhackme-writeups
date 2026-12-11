@@ -176,7 +176,7 @@ A **shell** is the program that reads your commands and passes them to the opera
 
 ## 5. Networking
 
-**Rooms so far:** Networking Concepts · Networking Essentials
+**Rooms so far:** Networking Concepts · Networking Essentials · Networking Core Protocols
 
 This module goes deeper than Pre Security: how data actually finds its way across networks.
 
@@ -198,6 +198,47 @@ This module goes deeper than Pre Security: how data actually finds its way acros
 | Routing | Routers choose the path between networks, using routing protocols such as OSPF, RIP, EIGRP and BGP. |
 | NAT | Lets many devices with private addresses share one public IP address. |
 
+### Networking Core Protocols
+
+Every service listens on a default port. Knowing them makes logs and alerts much easier to read.
+
+| Protocol | Transport | Port | What it does |
+| --- | --- | --- | --- |
+| Telnet | TCP | 23 | Remote command line, without encryption |
+| DNS | UDP or TCP | 53 | Translates domain names into IP addresses |
+| HTTP | TCP | 80 | Transfers web pages |
+| HTTPS | TCP | 443 | HTTP over an encrypted connection |
+| FTP | TCP | 21 | Uploads and downloads files |
+| SMTP | TCP | 25 | Sends email |
+| POP3 | TCP | 110 | Downloads email, usually removing it from the server |
+| IMAP | TCP | 143 | Reads email while keeping it on the server, in sync across devices |
+
+- **WHOIS** shows who registered a domain name.
+- Telnet, HTTP, FTP, SMTP, POP3 and IMAP send everything, including passwords, as **plain text**. Anyone who can capture the traffic can read it.
+- With `telnet` or `nc` you can talk to most of these services by hand. That shows exactly what a client normally does for you.
+
+**Most used commands per protocol:**
+
+| Protocol | Connect | Commands inside the session |
+| --- | --- | --- |
+| Telnet | `telnet <ip>` (port 23), or `telnet <ip> <port>` to reach another service | Log in with a username and password, then use normal shell commands. Press `Ctrl` + `]` and type `quit` to close the connection. |
+| DNS | `nslookup example.com` or `dig example.com` | Ask for a record type with `nslookup -type=MX example.com` or `dig example.com MX` |
+| WHOIS | `whois example.com` | Shows the registrar, dates and name servers |
+| HTTP | `telnet <ip> 80` | `GET / HTTP/1.1`, then `Host: example.com` and an empty line |
+| FTP | `ftp <ip>` | `USER` and `PASS` to log in, `ls` to list, `get file.txt` to download, `put` to upload, `ascii` / `binary` for the transfer mode, `quit` |
+| SMTP | `telnet <ip> 25` | `HELO`, `MAIL FROM:`, `RCPT TO:`, `DATA` (end the message with a line containing only `.`), `QUIT` |
+| POP3 | `telnet <ip> 110` | `USER`, `PASS`, `STAT` (count), `LIST` (messages), `RETR 1` (read message 1), `QUIT` |
+| IMAP | `telnet <ip> 143` | `A LOGIN user pass`, `B SELECT inbox`, `C FETCH 1 body[]`, `D LOGOUT`. Every IMAP command starts with a tag of your choice. |
+
+Example: reading a web page by hand.
+
+```text
+telnet 10.10.10.10 80
+GET / HTTP/1.1
+Host: example.com
+
+```
+
 ---
 
 ## Key takeaways so far
@@ -207,6 +248,7 @@ This module goes deeper than Pre Security: how data actually finds its way acros
 - **Permissions are the core of security**, on both operating systems and in AD. Least privilege keeps the damage small when an account is compromised.
 - **PowerShell works with objects.** That makes it powerful for admins, and for attackers too, which is why PowerShell activity is closely monitored in a SOC.
 - **Normal traffic is the baseline.** Knowing how DHCP, ARP and ICMP normally behave makes it easier to spot abuse, such as ARP spoofing or ping sweeps.
+- **Ports tell a story.** A workstation that suddenly connects to port 25 may be sending spam, and plain-text protocols on the network are a risk worth flagging.
 - **Connections lead to processes.** `netstat -abon` links a suspicious network connection to the program and process ID behind it, and `taskkill` can stop it.
 - **AD is a prime target.** Whoever controls the Domain Controller or the *Domain Admins* group controls the whole network, which is why changes to them must be monitored.
 
