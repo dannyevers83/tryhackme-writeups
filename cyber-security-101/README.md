@@ -15,8 +15,9 @@ This is a living write-up. It covers the modules I have worked through so far an
 2. [Linux Fundamentals](#2-linux-fundamentals)
 3. [Windows and AD Fundamentals](#3-windows-and-ad-fundamentals)
 4. [Command Line](#4-command-line)
-5. [Key takeaways so far](#key-takeaways-so-far)
-6. [What's next](#whats-next)
+5. [Networking](#5-networking)
+6. [Key takeaways so far](#key-takeaways-so-far)
+7. [What's next](#whats-next)
 
 ---
 
@@ -122,9 +123,11 @@ NTLM uses a challenge-response instead. It is older and weaker, but still used f
 
 ## 4. Command Line
 
-**Rooms so far:** Windows Command Line
+**Rooms:** Windows Command Line · Windows PowerShell · Linux Shells
 
 The graphical interface is not always available, for example on a remote server. The command line is faster, can be scripted and works over a remote connection.
+
+### Windows Command Line
 
 | Category | Commands |
 | --- | --- |
@@ -149,6 +152,52 @@ Many commands have a direct Linux counterpart:
 | Stop a process | `kill` | `taskkill` |
 | Get help | `man` | `/?` |
 
+### Windows PowerShell
+
+PowerShell is the more powerful successor to the Windows command line. The big difference: commands pass **objects** instead of plain text, so you can filter and sort on properties.
+
+- Commands are **cmdlets** named *Verb-Noun*, such as `Get-Process`. `Get-Help` explains a cmdlet, `Get-Command` lists them and `Get-Alias` shows short names such as `dir` and `ls`.
+- **Files:** `Get-ChildItem`, `Set-Location`, `New-Item`, `Copy-Item`, `Move-Item`, `Remove-Item` and `Get-Content`.
+- **The pipeline:** `|` passes objects to the next cmdlet. `Where-Object` filters, `Sort-Object` sorts, `Select-Object` picks properties and `Select-String` searches text, like `grep`.
+- **System and network:** `Get-ComputerInfo`, `Get-LocalUser` and `Get-NetIPConfiguration`.
+- **Useful for security:** `Get-Process`, `Get-Service` and `Get-NetTCPConnection` show what is running and connected. `Get-FileHash` calculates a file's hash to compare it against known malware. `Invoke-Command` runs commands on remote machines.
+
+Example: `Get-Process | Sort-Object CPU -Descending | Select-Object -First 5` shows the five processes that use the most CPU.
+
+### Linux Shells
+
+A **shell** is the program that reads your commands and passes them to the operating system.
+
+- Common shells are **Bash** (the default on most systems), **Zsh** (many plugins and themes) and **Fish** (user-friendly, with suggestions as you type). `echo $SHELL` shows the current shell, and `cat /etc/shells` lists the installed ones.
+- **Shell scripts** automate tasks:
+  - The first line, the **shebang** `#!/bin/bash`, says which shell runs the script.
+  - Scripts use **variables**, `read` for user input, **loops** (`for`) and **conditions** (`if`).
+  - `chmod +x script.sh` makes a script executable, and `./script.sh` runs it.
+
+## 5. Networking
+
+**Rooms so far:** Networking Concepts · Networking Essentials
+
+This module goes deeper than Pre Security: how data actually finds its way across networks.
+
+### Networking Concepts
+
+- The **OSI model** has seven layers. The **TCP/IP model** used in practice combines them into four: application, transport, internet and link.
+- **Encapsulation:** every layer wraps the data with its own header on the way down, and the receiving side unwraps it on the way up.
+- **IP addresses and subnets:** a subnet mask such as `/24` decides which part of the address is the network and which part is the host. Private ranges, which are not routed on the internet, are `10.0.0.0/8`, `172.16.0.0/12` and `192.168.0.0/16`.
+- **TCP and UDP:** TCP is reliable and sets up a connection with the three-way handshake. UDP is faster but does not guarantee delivery. **Port numbers** decide which service receives the data.
+- With `telnet` you can talk to a service by hand and see the raw protocol.
+
+### Networking Essentials
+
+| Protocol | What it does |
+| --- | --- |
+| DHCP | Gives a device its IP settings automatically, in four steps: Discover, Offer, Request, Acknowledge (DORA). |
+| ARP | Finds the MAC address that belongs to an IP address on the local network. |
+| ICMP | Error and test messages. `ping` checks if a host responds, and `traceroute` (`tracert` on Windows) shows every router on the way. |
+| Routing | Routers choose the path between networks, using routing protocols such as OSPF, RIP, EIGRP and BGP. |
+| NAT | Lets many devices with private addresses share one public IP address. |
+
 ---
 
 ## Key takeaways so far
@@ -156,6 +205,8 @@ Many commands have a direct Linux counterpart:
 - **Search is a skill.** Knowing where and how to look things up matters more than memorising everything.
 - **Logs are where the evidence is.** `/var/log` on Linux and Event Viewer on Windows are what a SOC analyst works with every day.
 - **Permissions are the core of security**, on both operating systems and in AD. Least privilege keeps the damage small when an account is compromised.
+- **PowerShell works with objects.** That makes it powerful for admins, and for attackers too, which is why PowerShell activity is closely monitored in a SOC.
+- **Normal traffic is the baseline.** Knowing how DHCP, ARP and ICMP normally behave makes it easier to spot abuse, such as ARP spoofing or ping sweeps.
 - **Connections lead to processes.** `netstat -abon` links a suspicious network connection to the program and process ID behind it, and `taskkill` can stop it.
 - **AD is a prime target.** Whoever controls the Domain Controller or the *Domain Admins* group controls the whole network, which is why changes to them must be monitored.
 
