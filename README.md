@@ -12,6 +12,15 @@ These write-ups summarise concepts and what I learned. They contain no room answ
 | Cyber Security 101 | 🔄 In progress (module 5) | SEC1 | [Read](cyber-security-101/README.md) · [on my site](https://dannyevers.xyz/writeups/cyber-security-101/) |
 | SOC Level 1 | ⏭️ Up next | SAL1 | — |
 
+## Study resources
+
+Quick links into the Cyber Security 101 write-up:
+
+- [Practice questions](cyber-security-101/README.md#6-practice-questions): 40 questions on Active Directory, PowerShell, Windows, SOC scenarios and fundamentals, with collapsible answers
+- [Command cheat sheet](cyber-security-101/README.md#7-command-cheat-sheet): Linux, Windows CMD, PowerShell, Active Directory, Windows Event IDs and networking
+
+The same sections are also on my site: [practice questions](https://dannyevers.xyz/writeups/cyber-security-101/#practice-questions) · [command cheat sheet](https://dannyevers.xyz/writeups/cyber-security-101/#command-cheat-sheet)
+
 ## Links
 
 - Portfolio: [dannyevers.xyz](https://dannyevers.xyz/)
